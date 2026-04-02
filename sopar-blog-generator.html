@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloggenerator | Sopar Makelaars</title>
+    <style>
+        :root {
+            --primary: #1B3A5C;
+            --primary-dark: #132B44;
+            --accent: #E8A23A;
+            --accent-dark: #CC8C2E;
+            --topbar: #0F2238;
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #7f8c8d;
+            --border: #dde1e6;
+            --success: #27ae60;
+            --info-blue: #1a8fb5;
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .topbar {
+            background: var(--topbar);
+            color: var(--accent);
+            padding: 6px 32px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .header h1 { font-size: 22px; font-weight: 700; }
+        .header p { opacity: 0.9; font-size: 14px; margin-top: 2px; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
+        }
+
+        .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            color: var(--text);
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        textarea { resize: vertical; min-height: 60px; }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(27, 58, 92, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: var(--accent-dark); }
+        .btn-sm { margin-bottom: 8px; }
+
+        .mode-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .mode-btn {
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: white;
+            color: var(--primary);
+            transition: all 0.2s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mode-btn.active { background: var(--primary); color: white; }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .preview-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.8;
+            min-height: 400px;
+        }
+
+        .preview-box h1 { font-size: 26px; margin-bottom: 16px; color: var(--primary); }
+        .preview-box h2 { font-size: 20px; margin: 24px 0 12px; color: var(--primary-dark); }
+        .preview-box h3 { font-size: 17px; margin: 18px 0 8px; color: var(--primary-dark); }
+        .preview-box p { margin-bottom: 14px; }
+        .preview-box ul, .preview-box ol { margin: 8px 0 14px 20px; }
+        .preview-box li { margin-bottom: 4px; }
+        .preview-box a { color: var(--info-blue); }
+        .preview-box table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        .preview-box th, .preview-box td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; font-family: -apple-system, sans-serif; font-size: 14px; }
+        .preview-box th { background: #eef1f5; color: var(--primary-dark); font-weight: 600; }
+
+        .code-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: var(--radius);
+            padding: 20px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 400px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .meta-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--bg);
+            align-items: flex-start;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            min-width: 140px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding-top: 2px;
+        }
+
+        .meta-value { font-size: 14px; flex: 1; }
+
+        .keyword-tag {
+            display: inline-block;
+            background: #eef1f5;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 2px 4px 2px 0;
+        }
+
+        .batch-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bg);
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .batch-item:hover { background: var(--bg); }
+
+        .batch-item .bi-num {
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .cp-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .cp-badge.dienst { background: #e8f5e9; color: #2e7d32; }
+        .cp-badge.doelgroep { background: #fff3e0; color: #e65100; }
+        .cp-badge.vergelijking { background: #f3e5f5; color: #7b1fa2; }
+        .cp-badge.pillar { background: #e3f2fd; color: #1565c0; }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 8px;
+            background: var(--bg);
+            border-radius: 6px;
+        }
+
+        .stat-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 11px; color: var(--text-light); }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 6px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            min-height: 40px;
+            align-items: center;
+        }
+
+        .tags-container input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            margin: 0;
+            padding: 4px;
+            font-size: 13px;
+            box-shadow: none;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .tag-remove:hover { opacity: 1; }
+
+        @media (max-width: 960px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        Klantwaardering 9,2 · Nieuwbouwspecialist · Purmerend & regio Waterland
+    </div>
+
+    <div class="header">
+        <h1>Bloggenerator | Sopar Makelaars</h1>
+        <p>SEO content generator voor woningmarkt, makelaardij & vastgoed in Purmerend en regio Waterland</p>
+    </div>
+
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <!-- MODE SWITCHER -->
+            <div class="card">
+                <div class="mode-switcher">
+                    <button class="mode-btn active" onclick="switchMode('dienst')">Dienst</button>
+                    <button class="mode-btn" onclick="switchMode('doelgroep')">Doelgroep</button>
+                    <button class="mode-btn" onclick="switchMode('vergelijking')">Vergelijking</button>
+                    <button class="mode-btn" onclick="switchMode('pillar')">Pillar</button>
+                    <button class="mode-btn" onclick="switchMode('vrij')">Vrij onderwerp</button>
+                </div>
+            </div>
+
+            <!-- DIENST PANEL -->
+            <div id="panel-dienst" class="panel active">
+                <div class="card">
+                    <h3>Dienst</h3>
+                    <label>Dienst</label>
+                    <select id="dienstSelect" onchange="updateDienstOnderwerpen()"></select>
+                    <label>Zoekwoord / onderwerp</label>
+                    <select id="dienstOnderwerp"></select>
+                    <label>Of typ een eigen zoekwoord</label>
+                    <input type="text" id="dienstCustom" placeholder="Eigen zoekwoord overschrijft de dropdown">
+                    <button class="btn btn-primary" onclick="genereerDienstBlog()">Genereer blog</button>
+                </div>
+            </div>
+
+            <!-- DOELGROEP PANEL -->
+            <div id="panel-doelgroep" class="panel">
+                <div class="card">
+                    <h3>Doelgroep</h3>
+                    <select id="doelgroepSelect"></select>
+                    <label>Onderwerp</label>
+                    <select id="doelgroepOnderwerp"></select>
+                    <button class="btn btn-primary" onclick="genereerDoelgroepBlog()">Genereer blog</button>
+                </div>
+            </div>
+
+            <!-- VERGELIJKING PANEL -->
+            <div id="panel-vergelijking" class="panel">
+                <div class="card">
+                    <h3>Vergelijking</h3>
+                    <select id="vergelijkSelect"></select>
+                    <button class="btn btn-primary" onclick="genereerVergelijkingBlog()">Genereer blog</button>
+                </div>
+            </div>
+
+            <!-- PILLAR PANEL -->
+            <div id="panel-pillar" class="panel">
+                <div class="card">
+                    <h3>Content pillar</h3>
+                    <label>Pillar</label>
+                    <select id="pillarSelect" onchange="updatePillarTopics()"></select>
+                    <label>Onderwerp</label>
+                    <select id="pillarTopic"></select>
+                    <button class="btn btn-primary" onclick="genereerPillarBlog()">Genereer blog</button>
+                </div>
+            </div>
+
+            <!-- VRIJ PANEL -->
+            <div id="panel-vrij" class="panel">
+                <div class="card">
+                    <h3>Vrij onderwerp</h3>
+                    <label>Onderwerp / titel *</label>
+                    <input type="text" id="vrijOnderwerp" placeholder="Bijv. Energielabel bij woningverkoop">
+                    <label>Doelgroep</label>
+                    <select id="vrijDoelgroep">
+                        <option value="koper">Koper</option>
+                        <option value="verkoper">Verkoper</option>
+                        <option value="starter">Starter</option>
+                        <option value="doorstromer">Doorstromer</option>
+                        <option value="senior">Senior</option>
+                        <option value="algemeen">Algemeen</option>
+                    </select>
+                    <label>Focus keywords</label>
+                    <div class="tags-container" id="vrijKeywordsContainer">
+                        <input type="text" id="vrijKeywordsInput" class="tags-input" placeholder="Druk Enter of komma om keyword toe te voegen">
+                    </div>
+                    <button class="btn btn-primary" onclick="genereerVrijBlog()">Genereer vrije blog</button>
+                </div>
+            </div>
+
+            <!-- BATCH -->
+            <div class="card">
+                <h3>Batch genereren</h3>
+                <button class="btn btn-primary btn-sm" onclick="batchAlleDiensten()">Alle onderwerpen huidige dienst</button>
+                <button class="btn btn-primary btn-sm" onclick="batchMix(10)">Mix: 10 blogs</button>
+                <button class="btn btn-accent btn-sm" onclick="batchAlles()">Alles genereren</button>
+                <div id="batchProgress" class="progress-bar" style="display:none;">
+                    <div id="batchProgressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="card">
+                <h3>Statistieken</h3>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="statDiensten">5</div>
+                        <div class="stat-label">Diensten</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="statPillars">4</div>
+                        <div class="stat-label">Pillars</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="statCombi">0</div>
+                        <div class="stat-label">Combinaties</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="statGen">0</div>
+                        <div class="stat-label">Gegenereerd</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPORT -->
+            <div class="card">
+                <h3>Export</h3>
+                <button class="btn btn-primary btn-sm" onclick="exportMarkdown()">Download Markdown</button>
+                <button class="btn btn-primary btn-sm" onclick="exportAlleBatch()">Download alle batch (MD)</button>
+                <button class="btn btn-primary btn-sm" onclick="kopieerKlembord()">Kopieer naar klembord</button>
+                <button class="btn btn-primary btn-sm" onclick="exportContentplan()">Contentplan (CSV)</button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('preview')">Preview</button>
+                <button class="tab" onclick="switchTab('markdown')">Markdown</button>
+                <button class="tab" onclick="switchTab('seo')">SEO Info</button>
+                <button class="tab" onclick="switchTab('schema')">Schema</button>
+                <button class="tab" onclick="switchTab('batch')">Batch</button>
+                <button class="tab" onclick="switchTab('contentplan')">Contentplan</button>
+            </div>
+
+            <div id="tab-preview" class="tab-content active">
+                <div class="preview-box" id="previewContent">
+                    <p>🏠</p>
+                    <p>Selecteer een modus en klik op "Genereer blog"</p>
+                    <p>Nog geen blog gegenereerd...</p>
+                </div>
+            </div>
+
+            <div id="tab-markdown" class="tab-content">
+                <div class="code-box" id="markdownContent"></div>
+            </div>
+
+            <div id="tab-seo" class="tab-content">
+                <div class="meta-box" id="seoContent">
+                    <p>🔍</p>
+                    <p>Genereer een blog om SEO metadata te bekijken</p>
+                </div>
+            </div>
+
+            <div id="tab-schema" class="tab-content">
+                <div class="code-box" id="schemaContent"></div>
+            </div>
+
+            <div id="tab-batch" class="tab-content">
+                <div id="batchContent">
+                    <p>📋</p>
+                    <p>Gebruik de batch-knoppen om meerdere blogs te genereren</p>
+                </div>
+            </div>
+
+            <div id="tab-contentplan" class="tab-content">
+                <div id="contentplanContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // DATA — SOPAR MAKELAARS
+        // ============================================================================
+        const BEDRIJF = {
+            naam: "Sopar Makelaars",
+            website: "https://www.sopar.nl",
+            telefoon: "",
+            vestigingen: ["Purmerend"],
+            adres: "Nieuwstraat 74-78, 1441 CN Purmerend",
+            werkgebied: "Purmerend en de regio Waterland (Beemster, Edam-Volendam, Landsmeer)",
+            klantwaardering: "9,2",
+            usps: ["Nieuwbouwspecialist", "Klantwaardering 9,2", "Gratis waardebepaling", "Interieur styling service"],
+            kernwaarden: ["vertrouwdheid", "deskundigheid", "no-nonsens", "betrokkenheid"],
+            missie: "Sopar Makelaars streeft ernaar om voor iedere klant, in elke levensfase, een passende woonoplossing te realiseren.",
+            socials: {
+                facebook: "https://www.facebook.com/SoparMakelaars",
+                instagram: "https://www.instagram.com/soparmakelaars",
+                linkedin: "https://www.linkedin.com/company/sopar-makelaars"
+            }
+        };
+
+        const DIENSTEN = {
+            woningverkoop: {
+                naam: "woningverkoop",
+                naamLang: "woningverkoop en verkoopbegeleiding",
+                slug: "woningverkoop",
+                url: "/diensten/woningverkoop",
+                focusZoektermen: ["huis verkopen Purmerend", "woning verkopen", "verkoopmakelaar Purmerend", "huis verkopen tips"],
+                clusterOnderwerpen: [
+                    "huis verkoopklaar maken", "waardebepaling woning", "wat is mijn huis waard",
+                    "verkoopmakelaar kiezen", "kosten verkoop woning", "woning styling bij verkoop",
+                    "huis verkopen en kopen tegelijk", "beste tijd om huis te verkopen",
+                    "bezichtiging organiseren als verkoper", "onderhandelen bij woningverkoop",
+                    "funda presentatie optimaliseren", "overwaarde berekenen"
+                ],
+                kernpunten: [
+                    "Gratis waardebepaling",
+                    "Professionele fotografie en presentatie",
+                    "Interieur styling voor optimale presentatie",
+                    "Plaatsing op Funda en social media",
+                    "Onderhandelingsbegeleiding van A tot Z"
+                ],
+                introContext: "Je huis verkopen is een van de grootste financiele beslissingen die je maakt. Een goede voorbereiding en de juiste begeleiding maken het verschil tussen een vlotte verkoop en maandenlang wachten.",
+                doelgroep: "verkoper"
+            },
+            woningaankoop: {
+                naam: "woningaankoop",
+                naamLang: "aankoopbegeleiding en aankoopmakelaar",
+                slug: "woningaankoop",
+                url: "/diensten/woningaankoop",
+                focusZoektermen: ["aankoopmakelaar Purmerend", "huis kopen Purmerend", "aankoopbegeleiding", "woning kopen tips"],
+                clusterOnderwerpen: [
+                    "waarom een aankoopmakelaar", "kosten aankoopmakelaar",
+                    "bieden op een huis tips", "eerste huis kopen checklist",
+                    "bezichtiging tips koper", "bouwtechnische keuring",
+                    "ontbindende voorwaarden uitleg", "hypotheek voor starters",
+                    "overbieden woningmarkt", "voorbehoud financiering"
+                ],
+                kernpunten: [
+                    "Uitsluitend jouw belangen als koper",
+                    "Begeleiding bij zoeken, bezichtigen en bieden",
+                    "Juridische en financiele check",
+                    "Speciale aandacht voor starters en doorstromers"
+                ],
+                introContext: "Een huis kopen is spannend en soms overweldigend. Met een aankoopmakelaar aan je zijde weet je zeker dat je geen stappen overslaat en een weloverwogen keuze maakt.",
+                doelgroep: "koper"
+            },
+            nieuwbouw: {
+                naam: "nieuwbouw",
+                naamLang: "nieuwbouwbegeleiding en projectverkoop",
+                slug: "nieuwbouw",
+                url: "/diensten/nieuwbouw",
+                focusZoektermen: ["nieuwbouw Purmerend", "nieuwbouwproject Waterland", "nieuwbouw kopen", "nieuwbouwmakelaar"],
+                clusterOnderwerpen: [
+                    "voordelen nieuwbouwwoning", "nieuwbouw vs bestaande bouw",
+                    "meerwerk nieuwbouw tips", "oplevering nieuwbouw checklist",
+                    "nieuwbouw kopen zonder eigen woning", "energiezuinig wonen nieuwbouw",
+                    "nieuwbouwprojecten Purmerend", "wachttijd nieuwbouw",
+                    "garantie nieuwbouwwoning", "duurzaam bouwen"
+                ],
+                kernpunten: [
+                    "Marktleider nieuwbouw in Purmerend en regio Waterland",
+                    "Begeleiding van inschrijving tot sleuteloverdracht",
+                    "Advies over meerwerk en financiering",
+                    "Projectadvies voor ontwikkelaars"
+                ],
+                introContext: "Nieuwbouw biedt de vrijheid om je woning helemaal naar eigen wens in te richten. Als nieuwbouwspecialist in Purmerend en regio Waterland begeleiden wij je bij elke stap.",
+                doelgroep: "koper"
+            },
+            taxaties: {
+                naam: "taxaties",
+                naamLang: "woningtaxaties en waardebepaling",
+                slug: "taxaties",
+                url: "/diensten/taxaties",
+                focusZoektermen: ["taxatie Purmerend", "woningtaxatie", "taxatierapport", "huis laten taxeren"],
+                clusterOnderwerpen: [
+                    "verschil waardebepaling en taxatie", "taxatie voor hypotheek",
+                    "kosten taxatierapport", "wanneer taxatie nodig",
+                    "taxatie bij scheiding", "taxatie bij erfenis",
+                    "WOZ-waarde vs taxatiewaarde", "herbouwwaarde bepalen"
+                ],
+                kernpunten: [
+                    "Nauwkeurige taxaties voor particulieren en bedrijven",
+                    "Taxatie voor hypotheek, aankoop, verkoop of erfenis",
+                    "Gecertificeerde taxateurs",
+                    "Snelle doorlooptijd"
+                ],
+                introContext: "Een taxatie geeft je een onafhankelijk en betrouwbaar beeld van de waarde van een woning. Of het nu gaat om een hypotheekaanvraag, scheiding of erfenis — een goed taxatierapport is onmisbaar.",
+                doelgroep: "algemeen"
+            },
+            bog: {
+                naam: "bedrijfsonroerend goed",
+                naamLang: "bedrijfsonroerend goed (BOG)",
+                slug: "bedrijfsonroerend-goed",
+                url: "/diensten/bog",
+                focusZoektermen: ["bedrijfspand Purmerend", "kantoorruimte huren Purmerend", "BOG makelaar", "bedrijfsonroerend goed"],
+                clusterOnderwerpen: [
+                    "kantoorruimte huren tips", "bedrijfspand kopen vs huren",
+                    "commercieel vastgoed Purmerend", "huurprijs bedrijfspand bepalen",
+                    "ROZ-huurovereenkomst uitleg", "bedrijfspand verkopen"
+                ],
+                kernpunten: [
+                    "Aan- en verkoop kantoren en bedrijfspanden",
+                    "Verhuur van commercieel vastgoed",
+                    "Lokale marktkennis in Purmerend en Waterland",
+                    "Begeleiding voor zakelijke klanten"
+                ],
+                introContext: "Of je nu een kantoorruimte zoekt, een bedrijfspand wilt verkopen of huren — onze BOG-afdeling kent de zakelijke vastgoedmarkt in Purmerend en omgeving als geen ander.",
+                doelgroep: "zakelijk"
+            }
+        };
+
+        const DOELGROEPEN = {
+            starters: {
+                naam: "starters op de woningmarkt",
+                zoektermen: ["eerste huis kopen", "starter woningmarkt", "starterswoning Purmerend"],
+                leeftijd: "22-35 jaar",
+                beschrijving: "Jonge mensen of stellen die voor het eerst een woning kopen. Onzeker over het aankoopproces, behoefte aan heldere begeleiding.",
+                pijnpunten: ["Onbekendheid met het koopproces", "Angst om een verkeerde keuze te maken", "Moeilijk een betaalbare woning vinden", "Onduidelijkheid over hypotheekmogelijkheden"],
+                tips: [
+                    "Begin vroeg met orienteren op de woningmarkt in Purmerend",
+                    "Laat je hypotheekmogelijkheden berekenen voor je gaat zoeken",
+                    "Overweeg nieuwbouw — vaak gunstig voor starters",
+                    "Schakel een aankoopmakelaar in die jouw belangen behartigt",
+                    "Vergeet de bijkomende kosten niet (notaris, taxatie, overdrachtsbelasting)"
+                ],
+                relevanteDiensten: ["woningaankoop", "nieuwbouw"],
+                introContext: "Als starter op de woningmarkt komt er veel op je af. Van hypotheekberekeningen tot bezichtigingen en biedingen — het kan overweldigend zijn."
+            },
+            doorstromers: {
+                naam: "doorstromers",
+                zoektermen: ["groter wonen", "doorstromen woningmarkt", "huis verkopen en kopen"],
+                leeftijd: "30-55 jaar",
+                beschrijving: "Gezinnen of stellen die hun huidige woning verkopen en een grotere of meer passende woning zoeken.",
+                pijnpunten: ["Stress rondom gelijktijdig kopen en verkopen", "Onduidelijkheid over overwaarde", "Timing van verkoop en aankoop", "Dubbele woonlasten risico"],
+                tips: [
+                    "Laat eerst een waardebepaling doen van je huidige woning",
+                    "Bespreek met je hypotheekadviseur de mogelijkheden voor overbrugging",
+                    "Plan de verkoop en aankoop zorgvuldig met je makelaar",
+                    "Overweeg een voorbehoud van verkoop eigen woning",
+                    "Denk na over wat je echt nodig hebt in je nieuwe woning"
+                ],
+                relevanteDiensten: ["woningverkoop", "woningaankoop"],
+                introContext: "Doorstromen op de woningmarkt — het klinkt eenvoudig, maar in de praktijk komt er veel bij kijken. Je verkoopt je huidige woning en koopt tegelijkertijd iets nieuws."
+            },
+            senioren: {
+                naam: "senioren",
+                zoektermen: ["kleiner wonen senioren", "seniorenwoning Purmerend", "downsizen woning"],
+                leeftijd: "55+ jaar",
+                beschrijving: "55-plussers die willen downsizen of verhuizen naar een seniorengeschikte woning.",
+                pijnpunten: ["Emotionele band met huidige woning", "Onzekerheid over beschikbare woningen", "Behoefte aan persoonlijk contact", "Complexiteit van het verhuisproces"],
+                tips: [
+                    "Denk na over wat je nodig hebt voor de komende 10-20 jaar",
+                    "Kijk naar gelijkvloerse woningen of appartementen met lift",
+                    "Overweeg nieuwbouw — modern, energiezuinig en levensloopbestendig",
+                    "Neem de tijd voor het besluit, maar wacht niet te lang",
+                    "Laat je goed informeren over de financiele gevolgen"
+                ],
+                relevanteDiensten: ["woningverkoop", "woningaankoop", "nieuwbouw"],
+                introContext: "Na jaren in hetzelfde huis is de stap naar iets anders groot. Toch zijn er goede redenen om te downsizen of te verhuizen naar een seniorengeschikte woning."
+            },
+            nieuwbouwkopers: {
+                naam: "nieuwbouwkopers",
+                zoektermen: ["nieuwbouw kopen tips", "nieuwbouwwoning kiezen", "nieuwbouw Purmerend"],
+                leeftijd: "25-60 jaar",
+                beschrijving: "Mensen die bewust kiezen voor nieuwbouw vanwege vrijheid in indeling, energiezuinigheid en lage onderhoudskosten.",
+                pijnpunten: ["Onzekerheid over het keuzemoment", "Complexiteit van meerwerk", "Lange wachttijden", "Onduidelijkheid over garanties"],
+                tips: [
+                    "Informeer je goed over het nieuwbouwproject en de ontwikkelaar",
+                    "Maak een realistisch meerwerkbudget",
+                    "Laat je begeleiden door een nieuwbouwspecialist",
+                    "Let op de opleveringschecklist",
+                    "Vergelijk energieprestaties van verschillende woningtypes"
+                ],
+                relevanteDiensten: ["nieuwbouw"],
+                introContext: "Nieuwbouw kopen is anders dan een bestaande woning kopen. Je koopt iets dat er nog niet is, en dat vraagt om andere kennis en begeleiding."
+            }
+        };
+
+        const VERGELIJKINGEN = {
+            aankoop_vs_verkoop_makelaar: {
+                onderwerpA: "aankoopmakelaar",
+                onderwerpB: "verkoopmakelaar",
+                zoekterm: "aankoopmakelaar vs verkoopmakelaar",
+                kenmerkenA: ["Behartigt belangen van de koper", "Helpt bij zoeken en bezichtigen", "Adviseert over biedingsstrategie", "Controleert koopovereenkomst", "Betaald door de koper"],
+                kenmerkenB: ["Behartigt belangen van de verkoper", "Bepaalt vraagprijs en strategie", "Verzorgt presentatie en marketing", "Begeleidt onderhandelingen", "Betaald door de verkoper"],
+                wanneerA: "Een aankoopmakelaar is waardevol als je een woning zoekt en onafhankelijk advies wilt bij het bieden.",
+                wanneerB: "Een verkoopmakelaar helpt je om je woning optimaal te presenteren en de beste prijs te realiseren.",
+                relevanteDiensten: ["woningaankoop", "woningverkoop"]
+            },
+            nieuwbouw_vs_bestaand: {
+                onderwerpA: "nieuwbouwwoning",
+                onderwerpB: "bestaande woning",
+                zoekterm: "nieuwbouw vs bestaande woning",
+                kenmerkenA: ["Energiezuinig en modern", "Eigen indeling en afwerking", "Geen onderhoudskosten eerste jaren", "Langere wachttijd", "Nieuwbouwgarantie"],
+                kenmerkenB: ["Direct beschikbaar", "Karakter en uitstraling", "Vaak betere ligging in bestaande wijk", "Mogelijk onderhoud nodig", "Lagere aanschafprijs soms"],
+                wanneerA: "Nieuwbouw is ideaal als je waarde hecht aan energiezuinigheid, eigen indeling en onderhoudsvrij wonen.",
+                wanneerB: "Een bestaande woning past bij je als je snel wilt verhuizen en houdt van een woning met karakter.",
+                relevanteDiensten: ["nieuwbouw", "woningaankoop"]
+            },
+            taxatie_vs_waardebepaling: {
+                onderwerpA: "taxatie",
+                onderwerpB: "waardebepaling",
+                zoekterm: "taxatie vs waardebepaling verschil",
+                kenmerkenA: ["Officieel en gecertificeerd rapport", "Verplicht voor hypotheek", "Uitgevoerd door Register Taxateur", "Kosten circa 400-600 euro", "Juridisch bindend"],
+                kenmerkenB: ["Vrijblijvende indicatie", "Vaak gratis bij makelaar", "Basis voor vraagprijsbepaling", "Geen juridische status", "Snelle inschatting marktwaarde"],
+                wanneerA: "Een taxatie is nodig bij hypotheekaanvraag, scheiding, erfenis of juridische procedures.",
+                wanneerB: "Een waardebepaling is handig als je overweegt te verkopen en wilt weten wat je woning waard is.",
+                relevanteDiensten: ["taxaties", "woningverkoop"]
+            },
+            kopen_vs_huren: {
+                onderwerpA: "woning kopen",
+                onderwerpB: "woning huren",
+                zoekterm: "kopen vs huren woning",
+                kenmerkenA: ["Vermogensopbouw", "Hypotheekrenteaftrek", "Eigen baas over verbouwing", "Hogere maandlasten in begin", "Onderhoudskosten voor eigen rekening"],
+                kenmerkenB: ["Flexibiliteit", "Geen onderhoudsrisico", "Lagere instapdrempel", "Geen vermogensopbouw", "Afhankelijk van verhuurder"],
+                wanneerA: "Kopen is interessant als je voor langere tijd ergens wilt wonen en vermogen wilt opbouwen.",
+                wanneerB: "Huren past bij je als je flexibiliteit zoekt of nog niet zeker weet waar je wilt wonen.",
+                relevanteDiensten: ["woningaankoop"]
+            }
+        };
+
+        const PILLARS = {
+            koopproces: {
+                naam: "Het Koopproces",
+                beschrijving: "Alles wat je moet weten over het kopen van een woning, van orientatie tot sleuteloverdracht.",
+                topics: [
+                    "Stappen bij het kopen van een huis",
+                    "Wat doet een aankoopmakelaar precies",
+                    "Bieden op een woning uitleg",
+                    "Koopovereenkomst en ontbindende voorwaarden",
+                    "Van bezichtiging tot overdracht bij de notaris"
+                ]
+            },
+            verkoopproces: {
+                naam: "Het Verkoopproces",
+                beschrijving: "Van voorbereiding tot overdracht: alles over het succesvol verkopen van je woning.",
+                topics: [
+                    "Huis verkoopklaar maken in 5 stappen",
+                    "De juiste vraagprijs bepalen",
+                    "Woningfotografie en presentatie tips",
+                    "Onderhandelen met kopers",
+                    "Wat gebeurt er na de verkoop"
+                ]
+            },
+            woningmarkt_regio: {
+                naam: "Woningmarkt & Regio",
+                beschrijving: "Inzichten in de woningmarkt in Purmerend, Waterland en omstreken.",
+                topics: [
+                    "Woningmarkt Purmerend actueel overzicht",
+                    "Wonen in de regio Waterland",
+                    "Prijsontwikkeling woningen Purmerend",
+                    "Nieuwbouwprojecten in de regio",
+                    "Populaire wijken in Purmerend"
+                ]
+            },
+            financieel: {
+                naam: "Financieel & Juridisch",
+                beschrijving: "Financiele en juridische aspecten van het kopen en verkopen van een woning.",
+                topics: [
+                    "Bijkomende kosten bij het kopen van een huis",
+                    "Hypotheek voor starters uitleg",
+                    "Overdrachtsbelasting hoe werkt het",
+                    "Energielabel en woningwaarde",
+                    "WOZ-waarde en wat je ermee kunt"
+                ]
+            }
+        };
+
+        const SEMANTISCHE_VARIATIES = {
+            "woning": ["huis", "pand", "woonhuis", "stulpje"],
+            "kopen": ["aankopen", "aanschaffen", "verwerven"],
+            "verkopen": ["van de hand doen", "te koop zetten", "in de verkoop zetten"],
+            "makelaar": ["woningspecialist", "vastgoedadviseur", "huizenexpert"],
+            "Purmerend": ["Purmerend", "de Waterstad", "onze regio"]
+        };
+
+        const DOELGROEP_TAAL = {
+            koper: { aanspreking: "je", context: "als koper" },
+            verkoper: { aanspreking: "je", context: "als verkoper" },
+            starter: { aanspreking: "je", context: "als starter" },
+            doorstromer: { aanspreking: "je", context: "als doorstromer" },
+            senior: { aanspreking: "je", context: "" },
+            zakelijk: { aanspreking: "je", context: "als ondernemer" },
+            algemeen: { aanspreking: "je", context: "" }
+        };
+
+        // ============================================================================
+        // STATE
+        // ============================================================================
+        let huidigeBlog = null, batchBlogs = [], genereerdCount = 0, vrijKeywords = [];
+
+        // ============================================================================
+        // HELPERS
+        // ============================================================================
+        function pick(a) { return a[Math.floor(Math.random() * a.length)] }
+        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1) }
+        function slugify(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }
+        function wt(t) { return t.split(/\s+/).filter(w => w.length > 0).length }
+        function today() { return new Date().toISOString().split('T')[0] }
+        function semVar(term) { const v = SEMANTISCHE_VARIATIES[term]; return v ? pick(v) : term }
+
+        // ============================================================================
+        // MODE & TAB SWITCHING
+        // ============================================================================
+        function switchMode(mode) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            const idx = { dienst: 0, doelgroep: 1, vergelijking: 2, pillar: 3, vrij: 4 }[mode];
+            document.querySelectorAll('.mode-btn')[idx].classList.add('active');
+            document.getElementById('panel-' + mode).classList.add('active');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            const tabs = { preview: 0, markdown: 1, seo: 2, schema: 3, batch: 4, contentplan: 5 };
+            document.querySelectorAll('.tab')[tabs[tab]].classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        // ============================================================================
+        // UI UPDATES
+        // ============================================================================
+        function updateDienstOnderwerpen() {
+            const dk = document.getElementById('dienstSelect').value;
+            const d = DIENSTEN[dk];
+            const sel = document.getElementById('dienstOnderwerp');
+            sel.innerHTML = '';
+            d.focusZoektermen.concat(d.clusterOnderwerpen).forEach(kw => {
+                sel.innerHTML += `<option value="${kw}">${cap(kw)}</option>`;
+            });
+        }
+
+        function updateDoelgroepOnderwerpen() {
+            const dgk = document.getElementById('doelgroepSelect').value;
+            const dg = DOELGROEPEN[dgk];
+            const sel = document.getElementById('doelgroepOnderwerp');
+            sel.innerHTML = '';
+            dg.zoektermen.forEach(kw => { sel.innerHTML += `<option value="${kw}">${cap(kw)}</option>`; });
+            dg.pijnpunten.forEach(pp => { sel.innerHTML += `<option value="${pp}">${cap(pp)}</option>`; });
+        }
+
+        function updatePillarTopics() {
+            const pk = document.getElementById('pillarSelect').value;
+            const p = PILLARS[pk];
+            const sel = document.getElementById('pillarTopic');
+            sel.innerHTML = '';
+            p.topics.forEach(t => { sel.innerHTML += `<option value="${t}">${t}</option>`; });
+        }
+
+        function initUI() {
+            const ds = document.getElementById('dienstSelect');
+            ds.innerHTML = '';
+            Object.entries(DIENSTEN).forEach(([k, d]) => { ds.innerHTML += `<option value="${k}">${cap(d.naam)}</option>`; });
+
+            const dgs = document.getElementById('doelgroepSelect');
+            dgs.innerHTML = '';
+            Object.entries(DOELGROEPEN).forEach(([k, dg]) => { dgs.innerHTML += `<option value="${k}">${cap(dg.naam)}</option>`; });
+            dgs.addEventListener('change', updateDoelgroepOnderwerpen);
+
+            const vs = document.getElementById('vergelijkSelect');
+            vs.innerHTML = '';
+            Object.entries(VERGELIJKINGEN).forEach(([k, v]) => { vs.innerHTML += `<option value="${k}">${cap(v.onderwerpA)} vs ${cap(v.onderwerpB)}</option>`; });
+
+            const pls = document.getElementById('pillarSelect');
+            pls.innerHTML = '';
+            Object.entries(PILLARS).forEach(([k, p]) => { pls.innerHTML += `<option value="${k}">${p.naam}</option>`; });
+
+            updateDienstOnderwerpen();
+            updateDoelgroepOnderwerpen();
+            updatePillarTopics();
+            updateStats();
+            renderContentplan();
+            initVrijEvents();
+        }
+
+        function updateStats() {
+            let c = 0;
+            Object.values(DIENSTEN).forEach(d => c += d.clusterOnderwerpen.length + d.focusZoektermen.length);
+            Object.values(DOELGROEPEN).forEach(dg => c += dg.zoektermen.length + dg.pijnpunten.length);
+            c += Object.keys(VERGELIJKINGEN).length;
+            Object.values(PILLARS).forEach(p => c += p.topics.length);
+            document.getElementById('statDiensten').textContent = Object.keys(DIENSTEN).length;
+            document.getElementById('statPillars').textContent = Object.keys(PILLARS).length;
+            document.getElementById('statCombi').textContent = c;
+            document.getElementById('statGen').textContent = genereerdCount;
+        }
+
+        // ============================================================================
+        // VRIJ - KEYWORD TAGS
+        // ============================================================================
+        function renderVrijKeywords() {
+            const c = document.getElementById('vrijKeywordsContainer');
+            c.querySelectorAll('.tag').forEach(t => t.remove());
+            const inp = document.getElementById('vrijKeywordsInput');
+            vrijKeywords.forEach((kw, i) => {
+                const t = document.createElement('span');
+                t.className = 'tag';
+                t.innerHTML = `${kw}<span class="tag-remove" onclick="removeVrijKeyword(${i})">&times;</span>`;
+                c.insertBefore(t, inp);
+            });
+        }
+
+        function addVrijKeyword(v) {
+            const kw = v.trim().toLowerCase();
+            if (kw && !vrijKeywords.includes(kw)) { vrijKeywords.push(kw); renderVrijKeywords() }
+        }
+
+        function removeVrijKeyword(i) { vrijKeywords.splice(i, 1); renderVrijKeywords(); }
+
+        function initVrijEvents() {
+            document.getElementById('vrijKeywordsInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addVrijKeyword(e.target.value); e.target.value = '' }
+                if (e.key === 'Backspace' && e.target.value === '' && vrijKeywords.length > 0) { vrijKeywords.pop(); renderVrijKeywords() }
+            });
+        }
+
+        // ============================================================================
+        // SEO HELPERS
+        // ============================================================================
+        function genereerTitel(zw, type) {
+            const t = {
+                dienst: [`${cap(zw)} | Praktische gids`, `${cap(zw)}: wat je moet weten`, `Alles over ${zw} | ${BEDRIJF.naam}`],
+                doelgroep: [`${cap(zw)}: tips en advies`, `${cap(zw)} | ${BEDRIJF.naam}`],
+                vergelijking: [`${cap(zw)} | De verschillen`, `${cap(zw)}: een vergelijking`],
+                pillar: [`${cap(zw)} | ${BEDRIJF.naam}`, `${cap(zw)}: inzichten en advies`]
+            };
+            let titel = pick(t[type] || t.dienst);
+            if (titel.length > 60) titel = titel.substring(0, 57) + '...';
+            return titel;
+        }
+
+        function genereerMetaDesc(zw, type) {
+            const t = {
+                dienst: `Ontdek alles over ${zw}. Praktisch advies van ${BEDRIJF.naam} in Purmerend.`,
+                doelgroep: `${cap(zw)}: lees onze tips. ${BEDRIJF.naam} helpt je graag verder.`,
+                vergelijking: `${cap(zw)}: ontdek de verschillen. Onafhankelijk advies van ${BEDRIJF.naam}.`,
+                pillar: `${cap(zw)}. Lees het artikel van ${BEDRIJF.naam} met praktische inzichten.`
+            };
+            let d = t[type] || t.dienst;
+            if (d.length > 155) d = d.substring(0, 152) + '...';
+            return d;
+        }
+
+        function genereerInterneLinks(dk) {
+            const links = [];
+            if (dk && DIENSTEN[dk]) {
+                const d = DIENSTEN[dk];
+                links.push({ url: `${BEDRIJF.website}${d.url}`, anchor: `Meer over ${d.naam}` });
+            }
+            links.push({ url: BEDRIJF.website, anchor: `${BEDRIJF.naam} - jouw makelaar in Purmerend` });
+            return links;
+        }
+
+        function genereerFAQ(type, zw, dk) {
+            const faqs = [];
+            if (type === 'dienst' && dk && DIENSTEN[dk]) {
+                const d = DIENSTEN[dk];
+                faqs.push({ q: `Wat houdt ${d.naam} in bij ${BEDRIJF.naam}?`, a: d.introContext });
+                faqs.push({ q: `Waarom kiezen voor ${BEDRIJF.naam}?`, a: `${BEDRIJF.naam} is een onafhankelijk makelaarskantoor in Purmerend met een klantwaardering van ${BEDRIJF.klantwaardering}. Wij bieden persoonlijke begeleiding in elke levensfase.` });
+            }
+            if (type === 'doelgroep') {
+                faqs.push({ q: `Hoe kan ${BEDRIJF.naam} helpen?`, a: `${BEDRIJF.naam} biedt persoonlijke begeleiding voor ${zw} in Purmerend en regio Waterland.` });
+            }
+            return faqs;
+        }
+
+        function genereerFAQSchema(fi) {
+            if (!fi.length) return null;
+            return {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: fi.map(f => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a }
+                }))
+            };
+        }
+
+        // ============================================================================
+        // DIENST BLOG GENERATOR
+        // ============================================================================
+        function genereerDienstBlog() {
+            const dk = document.getElementById('dienstSelect').value;
+            const custom = document.getElementById('dienstCustom').value.trim();
+            const zw = custom || document.getElementById('dienstOnderwerp').value;
+            const d = DIENSTEN[dk];
+            const titel = genereerTitel(zw, 'dienst');
+            const metaDesc = genereerMetaDesc(zw, 'dienst');
+            const slug = slugify(zw);
+
+            let p = [];
+            p.push(`# ${cap(zw)}\n`);
+            p.push(`${d.introContext}\n`);
+            p.push(`\n## Wat is ${zw}?\n`);
+            p.push(`${d.introContext} Bij ${BEDRIJF.naam} in Purmerend begeleiden wij je hierbij van A tot Z.\n`);
+            p.push(`\n## Waarom kiezen voor ${BEDRIJF.naam}?\n`);
+            d.kernpunten.forEach(k => p.push(`- **${k}**`));
+            p.push(`\nMet een klantwaardering van ${BEDRIJF.klantwaardering} en jarenlange ervaring in ${BEDRIJF.werkgebied} weet je dat je in goede handen bent.\n`);
+            p.push(`\n## Hoe werkt het?\n`);
+            p.push(`Bij ${BEDRIJF.naam} geloven wij in persoonlijke begeleiding. Geen standaard aanpak, maar maatwerk dat past bij jouw situatie. Of je nu ${d.doelgroep === 'koper' ? 'op zoek bent naar je droomhuis' : d.doelgroep === 'verkoper' ? 'je woning wilt verkopen' : 'vastgoedadvies nodig hebt'} — wij staan voor je klaar.\n`);
+            p.push(`\n## Neem contact op\n`);
+            p.push(`Wil je meer weten over ${zw}? Neem vrijblijvend contact op met ${BEDRIJF.naam}. Je vindt ons aan de ${BEDRIJF.adres}.\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Gratis waardebepaling](${BEDRIJF.website}/waardebepaling)\n`);
+
+            const content = p.join('\n');
+            const links = genereerInterneLinks(dk);
+            const faqItems = genereerFAQ('dienst', zw, dk);
+            const faqSchema = genereerFAQSchema(faqItems);
+            toonBlog(makeBlog(titel, metaDesc, slug, content, faqSchema, zw, dk, 'dienst', faqItems, links));
+        }
+
+        // ============================================================================
+        // DOELGROEP BLOG GENERATOR
+        // ============================================================================
+        function genereerDoelgroepBlog() {
+            const dgk = document.getElementById('doelgroepSelect').value;
+            const onderwerp = document.getElementById('doelgroepOnderwerp').value;
+            const dg = DOELGROEPEN[dgk];
+            const zw = onderwerp || dg.naam;
+            const titel = genereerTitel(zw, 'doelgroep');
+            const metaDesc = genereerMetaDesc(zw, 'doelgroep');
+            const slug = slugify(zw);
+
+            let p = [];
+            p.push(`# ${cap(zw)}\n`);
+            p.push(`${dg.introContext}\n`);
+            p.push(`\n## Waar loop je tegenaan?\n`);
+            dg.pijnpunten.forEach(pp => p.push(`- ${pp}`));
+            p.push(`\n\n## Praktische tips\n`);
+            dg.tips.forEach((t, i) => p.push(`${i + 1}. **${t}**`));
+            p.push(`\n\n## Hoe ${BEDRIJF.naam} je helpt\n`);
+            p.push(`Bij ${BEDRIJF.naam} begrijpen wij wat ${dg.naam} nodig hebben. Met persoonlijke aandacht en no-nonsens advies begeleiden wij je door het hele proces. Van de eerste orientatie tot de sleuteloverdracht.\n`);
+            p.push(`\n## Vrijblijvend kennismaken?\n`);
+            p.push(`Neem contact op met ${BEDRIJF.naam} in Purmerend. Wij maken graag tijd voor een persoonlijk gesprek.\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+
+            const content = p.join('\n');
+            const links = genereerInterneLinks(dg.relevanteDiensten[0]);
+            const faqItems = genereerFAQ('doelgroep', dg.naam, dg.relevanteDiensten[0]);
+            const faqSchema = genereerFAQSchema(faqItems);
+            toonBlog(makeBlog(titel, metaDesc, slug, content, faqSchema, zw, dg.relevanteDiensten[0], 'doelgroep', faqItems, links));
+        }
+
+        // ============================================================================
+        // VERGELIJKING BLOG GENERATOR
+        // ============================================================================
+        function genereerVergelijkingBlog() {
+            const vk = document.getElementById('vergelijkSelect').value;
+            const verg = VERGELIJKINGEN[vk];
+            const titel = genereerTitel(verg.zoekterm, 'vergelijking');
+            const metaDesc = genereerMetaDesc(verg.zoekterm, 'vergelijking');
+            const slug = slugify(verg.zoekterm);
+
+            let p = [];
+            p.push(`# ${cap(verg.onderwerpA)} vs ${cap(verg.onderwerpB)}\n`);
+            p.push(`Wat is het verschil tussen ${verg.onderwerpA} en ${verg.onderwerpB}? Wij zetten het voor je op een rijtje.\n`);
+            p.push(`\n## Wat is een ${verg.onderwerpA}?\n`);
+            verg.kenmerkenA.forEach(k => p.push(`- ${k}`));
+            p.push(`\n${verg.wanneerA}\n`);
+            p.push(`\n## Wat is een ${verg.onderwerpB}?\n`);
+            verg.kenmerkenB.forEach(k => p.push(`- ${k}`));
+            p.push(`\n${verg.wanneerB}\n`);
+            p.push(`\n## Welke keuze past bij jou?\n`);
+            p.push(`De beste keuze hangt af van jouw situatie. Bij ${BEDRIJF.naam} denken wij graag met je mee. Neem vrijblijvend contact op voor persoonlijk advies.\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+
+            const content = p.join('\n');
+            const links = genereerInterneLinks(verg.relevanteDiensten[0]);
+            const faqItems = genereerFAQ('vergelijking', verg.zoekterm, verg.relevanteDiensten[0]);
+            const faqSchema = genereerFAQSchema(faqItems);
+            toonBlog(makeBlog(titel, metaDesc, slug, content, faqSchema, verg.zoekterm, verg.relevanteDiensten[0], 'vergelijking', faqItems, links));
+        }
+
+        // ============================================================================
+        // PILLAR BLOG GENERATOR
+        // ============================================================================
+        function genereerPillarBlog() {
+            const plk = document.getElementById('pillarSelect').value;
+            const topic = document.getElementById('pillarTopic').value;
+            const pillar = PILLARS[plk];
+            const titel = genereerTitel(topic, 'pillar');
+            const metaDesc = genereerMetaDesc(topic, 'pillar');
+            const slug = slugify(topic);
+
+            let p = [];
+            p.push(`# ${topic}\n`);
+            p.push(`${pillar.beschrijving}\n`);
+            p.push(`\n## Wat houdt dit in?\n`);
+            p.push(`${topic} is een onderwerp waar veel vragen over bestaan. In dit artikel leggen wij het helder uit.\n`);
+            p.push(`\n## Waar moet je op letten?\n`);
+            p.push(`De woningmarkt in Purmerend en regio Waterland heeft eigen kenmerken. ${BEDRIJF.naam} kent de lokale markt als geen ander en deelt graag onze kennis.\n`);
+            p.push(`\n## Advies van ${BEDRIJF.naam}\n`);
+            p.push(`Wil je meer weten over ${topic.toLowerCase()}? Neem vrijblijvend contact op. Wij helpen je graag met eerlijk en persoonlijk advies.\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Bekijk ons woningaanbod](${BEDRIJF.website}/aanbod)\n`);
+
+            const content = p.join('\n');
+            const links = genereerInterneLinks();
+            const faqItems = genereerFAQ('pillar', topic);
+            const faqSchema = genereerFAQSchema(faqItems);
+            toonBlog(makeBlog(titel, metaDesc, slug, content, faqSchema, topic, null, 'pillar', faqItems, links));
+        }
+
+        // ============================================================================
+        // VRIJ BLOG GENERATOR
+        // ============================================================================
+        function genereerVrijBlog() {
+            const onderwerp = document.getElementById('vrijOnderwerp').value.trim();
+            if (!onderwerp) { alert('Vul een onderwerp in.'); return; }
+            const doelgroep = document.getElementById('vrijDoelgroep').value;
+            const dgt = DOELGROEP_TAAL[doelgroep];
+
+            const titel = onderwerp;
+            const metaDesc = `${onderwerp}. Praktisch advies van ${BEDRIJF.naam} in Purmerend.`;
+            const slug = slugify(onderwerp);
+
+            let p = [];
+            p.push(`# ${onderwerp}\n`);
+            p.push(`${onderwerp} is een onderwerp dat veel ${doelgroep === 'koper' ? 'huizenkopers' : doelgroep === 'verkoper' ? 'woningverkopers' : 'mensen'} bezighoudt.\n`);
+            p.push(`\n## Wat moet je weten?\n`);
+            p.push(`Dit onderwerp verdient aandacht vanwege de impact op jouw woonsituatie${dgt.context ? ' ' + dgt.context : ''}.\n`);
+            p.push(`\n## Praktische aanbevelingen\n`);
+            p.push(`1. Informeer je goed over ${onderwerp.toLowerCase()}`);
+            p.push(`2. Schakel professioneel advies in wanneer nodig`);
+            p.push(`3. Neem contact op met ${BEDRIJF.naam} voor persoonlijke begeleiding\n`);
+            if (vrijKeywords.length > 0) {
+                p.push(`\n## Gerelateerde onderwerpen\n`);
+                vrijKeywords.forEach(kw => p.push(`- ${cap(kw)}`));
+            }
+            p.push(`\n## Meer weten?\n`);
+            p.push(`${BEDRIJF.naam} staat voor je klaar. Bezoek ons aan de ${BEDRIJF.adres} of neem online contact op.\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+
+            const content = p.join('\n');
+            const links = genereerInterneLinks();
+            const faqItems = [];
+            const faqSchema = genereerFAQSchema(faqItems);
+            toonBlog(makeBlog(titel, metaDesc, slug, content, faqSchema, onderwerp, null, 'vrij', faqItems, links));
+        }
+
+        // ============================================================================
+        // BLOG OBJECT & DISPLAY
+        // ============================================================================
+        function makeBlog(titel, metaDesc, slug, content, faqSchema, zw, dk, blogType, faqItems, links) {
+            const d = dk ? DIENSTEN[dk] : null;
+            return {
+                titel, metaDesc, slug, content, faqSchema, zoekwoord: zw, blogType, dienstKey: dk,
+                dienstNaam: d ? d.naam : null,
+                focusKeywords: d ? [zw, ...(d.focusZoektermen || []).slice(0, 2)] : [zw],
+                gerelateerdeZoekwoorden: d ? (d.clusterOnderwerpen || []).filter(k => k !== zw).slice(0, 5) : [],
+                interneLinks: links,
+                blogSuggesties: d ? (d.clusterOnderwerpen || []).filter(k => k !== zw).slice(0, 2).map(k => cap(k)) : [],
+                woordenAantal: wt(content),
+                datum: today()
+            };
+        }
+
+        function toonBlog(blog) {
+            huidigeBlog = blog;
+            genereerdCount++;
+            updateStats();
+
+            document.getElementById('previewContent').innerHTML = markdownNaarHTML(blog.content);
+
+            const fm = `---\ntitle: "${blog.titel}"\nmeta_description: "${blog.metaDesc}"\nslug: "${blog.slug}"\ndate: "${blog.datum}"\nblog_type: "${blog.blogType}"\ndienst: "${blog.dienstNaam || ''}"\nfocus_keywords:\n${blog.focusKeywords.map(k => '  - "' + k + '"').join('\n')}\ngerelateerde_zoekwoorden:\n${blog.gerelateerdeZoekwoorden.map(k => '  - "' + k + '"').join('\n')}\ninterne_links:\n${blog.interneLinks.map(l => '  - url: "' + l.url + '"\n    anchor: "' + l.anchor + '"').join('\n')}\nnieuwe_blog_suggesties:\n${blog.blogSuggesties.map(s => '  - "' + s + '"').join('\n')}\n---\n\n${blog.content}`;
+
+            document.getElementById('markdownContent').textContent = fm;
+
+            const tl = blog.titel.length, ml = blog.metaDesc.length;
+            document.getElementById('seoContent').innerHTML = `
+<div class="meta-row"><div class="meta-label">Titel</div><div class="meta-value">${blog.titel} <span style="color:${tl <= 60 ? 'var(--success)' : '#e74c3c'}">(${tl}/60)</span></div></div>
+<div class="meta-row"><div class="meta-label">Meta description</div><div class="meta-value">${blog.metaDesc} <span style="color:${ml <= 155 ? 'var(--success)' : '#e74c3c'}">(${ml}/155)</span></div></div>
+<div class="meta-row"><div class="meta-label">Slug</div><div class="meta-value"><code>${blog.slug}</code></div></div>
+<div class="meta-row"><div class="meta-label">Blog type</div><div class="meta-value"><span class="cp-badge ${blog.blogType}">${blog.blogType}</span></div></div>
+<div class="meta-row"><div class="meta-label">Woordentelling</div><div class="meta-value"><strong>${blog.woordenAantal}</strong> woorden</div></div>
+<div class="meta-row"><div class="meta-label">Focus keywords</div><div class="meta-value">${blog.focusKeywords.map(k => '<span class="keyword-tag">' + k + '</span>').join('')}</div></div>
+<div class="meta-row"><div class="meta-label">Bestandsnaam</div><div class="meta-value"><code>${blog.datum}-${blog.slug}.md</code></div></div>`;
+
+            const as = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: blog.titel,
+                description: blog.metaDesc,
+                datePublished: blog.datum,
+                author: { "@type": "Organization", name: BEDRIJF.naam, url: BEDRIJF.website },
+                publisher: { "@type": "Organization", name: BEDRIJF.naam, url: BEDRIJF.website }
+            };
+
+            const schemas = blog.faqSchema ? [as, blog.faqSchema] : [as];
+            document.getElementById('schemaContent').textContent = JSON.stringify(schemas, null, 2);
+            switchTab('preview');
+        }
+
+        // ============================================================================
+        // MARKDOWN TO HTML
+        // ============================================================================
+        function markdownNaarHTML(md) {
+            let h = md
+                .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+                .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+
+            h = h.split('\n\n').map(b => {
+                b = b.trim();
+                if (!b) return '';
+                if (b.startsWith('<h') || b.startsWith('<ul') || b.startsWith('<table')) return b;
+                return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
+            }).join('\n');
+
+            return h;
+        }
+
+        // ============================================================================
+        // BATCH GENERATION
+        // ============================================================================
+        function batchAlleDiensten() {
+            const dk = document.getElementById('dienstSelect').value;
+            const d = DIENSTEN[dk];
+            batchBlogs = [];
+            const items = d.focusZoektermen.concat(d.clusterOnderwerpen);
+            items.forEach((kw, i) => {
+                setTimeout(() => {
+                    document.getElementById('dienstCustom').value = kw;
+                    genereerDienstBlog();
+                    batchBlogs.push({ ...huidigeBlog });
+                    if (i === items.length - 1) toonBatchResultaten();
+                }, i * 50);
+            });
+        }
+
+        function batchMix(n) {
+            batchBlogs = [];
+            const items = [];
+            const dgks = Object.keys(DOELGROEPEN);
+            for (let i = 0; i < Math.min(4, dgks.length); i++) items.push({ type: 'doelgroep', key: dgks[i] });
+            const vks = Object.keys(VERGELIJKINGEN);
+            for (let i = 0; i < Math.min(4, vks.length); i++) items.push({ type: 'vergelijking', key: vks[i] });
+            const pks = Object.keys(PILLARS);
+            for (let i = 0; i < Math.min(2, pks.length); i++) items.push({ type: 'pillar', key: pks[i] });
+
+            items.slice(0, n).forEach((item, i) => {
+                setTimeout(() => {
+                    if (item.type === 'doelgroep') {
+                        document.getElementById('doelgroepSelect').value = item.key;
+                        updateDoelgroepOnderwerpen();
+                        genereerDoelgroepBlog();
+                    } else if (item.type === 'vergelijking') {
+                        document.getElementById('vergelijkSelect').value = item.key;
+                        genereerVergelijkingBlog();
+                    } else if (item.type === 'pillar') {
+                        document.getElementById('pillarSelect').value = item.key;
+                        updatePillarTopics();
+                        genereerPillarBlog();
+                    }
+                    batchBlogs.push({ ...huidigeBlog });
+                    if (i === items.length - 1 || i === n - 1) toonBatchResultaten();
+                }, i * 50);
+            });
+        }
+
+        function batchAlles() {
+            batchBlogs = [];
+            const items = [];
+            Object.entries(DIENSTEN).forEach(([dk, d]) => {
+                d.focusZoektermen.concat(d.clusterOnderwerpen).forEach(kw => items.push({ type: 'dienst', dienst: dk, kw }));
+            });
+            items.forEach((item, i) => {
+                setTimeout(() => {
+                    document.getElementById('dienstSelect').value = item.dienst;
+                    updateDienstOnderwerpen();
+                    document.getElementById('dienstCustom').value = item.kw;
+                    genereerDienstBlog();
+                    batchBlogs.push({ ...huidigeBlog });
+                    if (i === items.length - 1) toonBatchResultaten();
+                }, i * 30);
+            });
+        }
+
+        function toonBatchResultaten() {
+            let h = `<h3 style="margin-bottom:12px">${batchBlogs.length} blogs gegenereerd</h3><div class="batch-list">`;
+            batchBlogs.forEach((b, i) => {
+                h += `<div class="batch-item" onclick="toonBlog(batchBlogs[${i}])"><div class="bi-num">${i + 1}</div><div style="flex:1">${b.titel}</div><div style="color:var(--text-light);font-size:12px">${b.woordenAantal}w</div></div>`;
+            });
+            h += '</div>';
+            document.getElementById('batchContent').innerHTML = h;
+            switchTab('batch');
+        }
+
+        // ============================================================================
+        // CONTENTPLAN
+        // ============================================================================
+        function renderContentplan() {
+            let h = '<h3 style="margin-bottom:16px">Contentplan - Alle onderwerpen</h3>';
+
+            h += '<h4 style="margin:12px 0 8px;color:var(--primary)">Diensten</h4>';
+            Object.entries(DIENSTEN).forEach(([dk, d]) => {
+                h += `<div style="margin-bottom:12px;"><strong>${cap(d.naam)}</strong>`;
+                d.clusterOnderwerpen.forEach(o => { h += `<div style="padding:2px 0 2px 16px;font-size:13px;">${cap(o)}</div>`; });
+                h += '</div>';
+            });
+
+            h += '<h4 style="margin:16px 0 8px;color:var(--primary)">Doelgroepen</h4>';
+            Object.entries(DOELGROEPEN).forEach(([dgk, dg]) => {
+                h += `<div style="margin-bottom:12px;"><strong>${cap(dg.naam)}</strong>`;
+                dg.zoektermen.concat(dg.pijnpunten).forEach(o => { h += `<div style="padding:2px 0 2px 16px;font-size:13px;">${cap(o)}</div>`; });
+                h += '</div>';
+            });
+
+            h += '<h4 style="margin:16px 0 8px;color:var(--primary)">Vergelijkingen</h4>';
+            Object.entries(VERGELIJKINGEN).forEach(([vk, v]) => {
+                h += `<div style="padding:2px 0;font-size:13px;">${cap(v.onderwerpA)} vs ${cap(v.onderwerpB)}</div>`;
+            });
+
+            h += '<h4 style="margin:16px 0 8px;color:var(--primary)">Pillars</h4>';
+            Object.entries(PILLARS).forEach(([pk, p]) => {
+                h += `<div style="margin-bottom:12px;"><strong>${p.naam}</strong>`;
+                p.topics.forEach(t => { h += `<div style="padding:2px 0 2px 16px;font-size:13px;">${t}</div>`; });
+                h += '</div>';
+            });
+
+            let total = 0;
+            Object.values(DIENSTEN).forEach(d => total += d.clusterOnderwerpen.length + d.focusZoektermen.length);
+            Object.values(DOELGROEPEN).forEach(dg => total += dg.zoektermen.length + dg.pijnpunten.length);
+            total += Object.keys(VERGELIJKINGEN).length;
+            Object.values(PILLARS).forEach(p => total += p.topics.length);
+            h += `<div style="margin-top:20px;padding:16px;background:var(--bg);border-radius:8px;"><strong>Totaal: ${total} onderwerpen</strong></div>`;
+
+            document.getElementById('contentplanContent').innerHTML = h;
+        }
+
+        // ============================================================================
+        // EXPORT
+        // ============================================================================
+        function exportMarkdown() {
+            if (!huidigeBlog) { alert('Genereer eerst een blog.'); return; }
+            download(`${huidigeBlog.datum}-${huidigeBlog.slug}.md`, `---\ntitle: "${huidigeBlog.titel}"\nmeta_description: "${huidigeBlog.metaDesc}"\nslug: "${huidigeBlog.slug}"\ndate: "${huidigeBlog.datum}"\nblog_type: "${huidigeBlog.blogType}"\n---\n\n${huidigeBlog.content}`);
+        }
+
+        function exportAlleBatch() {
+            if (batchBlogs.length === 0) { alert('Genereer eerst een batch.'); return; }
+            let c = '';
+            batchBlogs.forEach((b, i) => {
+                c += `${'='.repeat(60)}\n# Bestand ${i + 1}: ${b.datum}-${b.slug}.md\n${'='.repeat(60)}\n\n---\ntitle: "${b.titel}"\nmeta_description: "${b.metaDesc}"\nslug: "${b.slug}"\ndate: "${b.datum}"\nblog_type: "${b.blogType}"\n---\n\n${b.content}\n\n\n`;
+            });
+            download(`batch-sopar-${today()}-${batchBlogs.length}-blogs.md`, c);
+        }
+
+        function kopieerKlembord() {
+            if (!huidigeBlog) { alert('Genereer eerst een blog.'); return; }
+            navigator.clipboard.writeText(huidigeBlog.content).then(() => {
+                const btn = event.target;
+                const orig = btn.textContent;
+                btn.textContent = 'Gekopieerd!';
+                btn.style.background = 'var(--success)';
+                setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1500);
+            });
+        }
+
+        function exportContentplan() {
+            let csv = 'Categorie,Type,Onderwerp\n';
+            Object.entries(DIENSTEN).forEach(([dk, d]) => {
+                d.clusterOnderwerpen.forEach(o => csv += `"${d.naam}","dienst","${o}"\n`);
+            });
+            Object.entries(DOELGROEPEN).forEach(([dgk, dg]) => {
+                dg.zoektermen.forEach(z => csv += `"${dg.naam}","doelgroep","${z}"\n`);
+            });
+            Object.entries(VERGELIJKINGEN).forEach(([vk, v]) => {
+                csv += `"Vergelijkingen","vergelijking","${v.onderwerpA} vs ${v.onderwerpB}"\n`;
+            });
+            Object.entries(PILLARS).forEach(([pk, p]) => {
+                p.topics.forEach(t => csv += `"${p.naam}","pillar","${t}"\n`);
+            });
+            download(`contentplan-sopar-${today()}.csv`, csv);
+        }
+
+        function download(fn, c) {
+            const b = new Blob([c], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = fn;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        // ============================================================================
+        // INIT
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', initUI);
+    </script>
+</body>
+</html>
