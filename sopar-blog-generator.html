@@ -1060,6 +1060,66 @@
         }
 
         // ============================================================================
+        // CONTENT BOUWBLOKKEN (herbruikbare alinea-variaties)
+        // ============================================================================
+        const INTRO_VARIATIES = {
+            koper: [
+                "Een huis kopen is een van de meest ingrijpende beslissingen in je leven. Het gaat niet alleen om een dak boven je hoofd, maar om een plek waar je je thuis voelt. Waar je terugkomt na een lange dag en waar je herinneringen maakt met de mensen die je dierbaar zijn.",
+                "De woningmarkt is volop in beweging. Misschien ben je al een tijdje aan het zoeken, of sta je nog aan het begin van je orientatie. Hoe dan ook, het is goed om je te verdiepen in wat er bij het kopen van een woning komt kijken.",
+                "Huis kopen? Spannend, maar ook best complex. Er komen meer stappen bij kijken dan je misschien denkt. Van hypotheek tot bezichtiging, van bieden tot overdracht — het is een traject waar je goed voorbereid aan wilt beginnen."
+            ],
+            verkoper: [
+                "Je huis verkopen is meer dan alleen een bord in de tuin. Het is een proces dat begint met een goede voorbereiding en eindigt — als het goed is — met een succesvolle overdracht bij de notaris. Daartussenin komt veel kijken.",
+                "Misschien heb je er al langer over nagedacht, of misschien is het besluit recent gevallen: je gaat je woning verkopen. Wat de aanleiding ook is, een goede aanpak maakt het verschil tussen een snelle verkoop voor een goede prijs en maandenlang wachten.",
+                "De beslissing om je huis te verkopen is genomen. En nu? Er zijn veel stappen die je moet doorlopen om tot een succesvolle verkoop te komen. In dit artikel nemen wij je mee door het hele proces."
+            ],
+            algemeen: [
+                "De woningmarkt in Purmerend en de regio Waterland is een dynamische markt. Of je nu koopt, verkoopt of simpelweg wilt weten wat er speelt — het loont om goed geinformeerd te zijn.",
+                "Er komen veel vragen op je af als het om wonen en vastgoed gaat. Dat is logisch, want het gaat om grote beslissingen met financiele gevolgen. In dit artikel geven wij je heldere antwoorden.",
+                "Vastgoed is een onderwerp dat iedereen raakt. Of je nu voor het eerst een woning zoekt, wilt doorstromen naar iets groters, of je huis te koop wilt zetten — kennis is macht."
+            ],
+            zakelijk: [
+                "Zakelijk vastgoed vraagt om een andere benadering dan de particuliere woningmarkt. De overwegingen zijn anders, de contracten complexer en de belangen groter. Toch hoeft het niet ingewikkeld te zijn als je de juiste partner aan je zijde hebt.",
+                "Of het nu gaat om een kantoorruimte, een bedrijfspand of een opslaglocatie — de keuze voor de juiste locatie heeft directe impact op je bedrijfsvoering. In Purmerend en de regio Waterland zijn er diverse mogelijkheden."
+            ]
+        };
+
+        const REGIO_ALINEAS = [
+            `Purmerend is een stad in volle ontwikkeling. Met diverse nieuwbouwprojecten, een groeiend winkelaanbod en uitstekende verbindingen met Amsterdam is het een aantrekkelijke plek om te wonen. De regio Waterland — met gemeenten als Beemster, Edam-Volendam en Landsmeer — biedt daarnaast een unieke combinatie van rust, ruimte en bereikbaarheid.`,
+            `De woningmarkt in Purmerend en omgeving heeft de afgelopen jaren een flinke ontwikkeling doorgemaakt. De vraag naar woningen blijft hoog, zowel in de bestaande bouw als in nieuwbouwprojecten. Dat maakt het des te belangrijker om goed voorbereid de markt op te gaan.`,
+            `Wonen in de regio Waterland betekent genieten van een unieke omgeving. Polders, historische stadjes en tegelijkertijd op een steenworp afstand van Amsterdam. Het is niet voor niets dat deze regio populair is bij zowel jonge gezinnen als senioren die ruimte zoeken zonder de stad te ver achter zich te laten.`
+        ];
+
+        const CTA_ALINEAS = [
+            `Wil je meer weten of heb je een specifieke vraag? Neem dan vrijblijvend contact op met ${BEDRIJF.naam}. Wij nemen graag de tijd voor een persoonlijk gesprek waarin we jouw situatie bespreken en samen kijken naar de mogelijkheden. Je vindt ons aan de ${BEDRIJF.adres}, maar je kunt ons ook telefonisch of via de website bereiken.`,
+            `Bij ${BEDRIJF.naam} geloven wij dat goede begeleiding het verschil maakt. Geen verkooppraatjes, maar eerlijk advies op basis van jarenlange ervaring in Purmerend en de regio Waterland. Onze klantwaardering van ${BEDRIJF.klantwaardering} bewijst dat onze aanpak werkt. Neem vrijblijvend contact op — wij helpen je graag.`,
+            `Klaar voor de volgende stap? ${BEDRIJF.naam} staat voor je klaar. Of je nu wilt kopen, verkopen of gewoon eens wilt sparren over je mogelijkheden — wij maken graag tijd voor je. Plan een vrijblijvend gesprek via onze website of loop gerust binnen aan de ${BEDRIJF.adres}.`
+        ];
+
+        const SOPAR_USP_ALINEAS = [
+            `${BEDRIJF.naam} is een onafhankelijk makelaarskantoor in Purmerend dat al jarenlang actief is in de regio Waterland. Wat ons onderscheidt? Persoonlijke aandacht, eerlijk advies en een no-nonsens mentaliteit. Wij geloven niet in standaardoplossingen, maar in maatwerk dat past bij jouw situatie en levensfase.`,
+            `Met een klantwaardering van ${BEDRIJF.klantwaardering} scoren wij hoog op klanttevredenheid. Dat is geen toeval. Bij ${BEDRIJF.naam} staat de klant echt centraal. Of je nu starter bent of doorstromer, senior of nieuwbouwkoper — wij begeleiden je met dezelfde betrokkenheid en deskundigheid.`,
+            `Als nieuwbouwspecialist in Purmerend en omgeving hebben wij een unieke positie op de lokale markt. Wij kennen de projecten, de ontwikkelaars en de mogelijkheden als geen ander. Maar ook bij bestaande bouw, taxaties en bedrijfsonroerend goed kun je op ons rekenen.`
+        ];
+
+        const PROCES_STAPPEN = {
+            koop: [
+                { titel: "Orientatie en financiele check", tekst: "Het begint allemaal met een goede voorbereiding. Voordat je gaat bezichtigen is het verstandig om je financiele mogelijkheden in kaart te brengen. Wat kun je lenen? Wat zijn je maandlasten? Een hypotheekadviseur kan je hierbij helpen. Zo weet je precies in welke prijsklasse je kunt zoeken en voorkom je teleurstellingen." },
+                { titel: "Zoeken en bezichtigen", tekst: "Met je budget helder is het tijd om te zoeken. Kijk op Funda, laat je inschrijven bij een makelaar en houd de lokale markt in de gaten. Bij bezichtigingen is het belangrijk om verder te kijken dan de eerste indruk. Let op de staat van onderhoud, de indeling en de buurt. Neem gerust iemand mee die met een frisse blik kan meekijken." },
+                { titel: "Bieden en onderhandelen", tekst: "Heb je je droomwoning gevonden? Dan is het tijd om een bod uit te brengen. Dit is een spannend moment waar veel bij komt kijken. Hoe hoog ga je zitten? Welke voorwaarden neem je op? Een aankoopmakelaar kan je adviseren over de juiste biedingsstrategie en onderhandelt namens jou." },
+                { titel: "Koopovereenkomst en ontbindende voorwaarden", tekst: "Als je bod is geaccepteerd, wordt de koopovereenkomst opgesteld. Hierin staan alle afspraken over de prijs, de ontbindende voorwaarden en de overdrachtsdatum. Je hebt na ondertekening drie dagen bedenktijd. Gebruik die tijd om alles nog eens goed door te nemen." },
+                { titel: "Overdracht bij de notaris", tekst: "De laatste stap is de overdracht bij de notaris. Hier worden de sleutels overhandigd en ben je officieel eigenaar van je nieuwe woning. De notaris zorgt voor de inschrijving bij het Kadaster en de afwikkeling van de financiele zaken." }
+            ],
+            verkoop: [
+                { titel: "Waardebepaling en prijsstrategie", tekst: "De eerste stap is het bepalen van de juiste vraagprijs. Een te hoge prijs schrikt kopers af, een te lage prijs laat geld liggen. Bij ${BEDRIJF.naam} maken wij een gratis waardebepaling op basis van recente verkoopgegevens in de buurt, de staat van je woning en de huidige marktomstandigheden." },
+                { titel: "Woningpresentatie en styling", tekst: "De eerste indruk telt. Daarom is een goede presentatie van je woning essentieel. Professionele fotografie, een aantrekkelijke tekst op Funda en eventueel interieur styling zorgen ervoor dat jouw woning eruit springt. Bij ${BEDRIJF.naam} bieden wij een complete styling service om je woning optimaal te presenteren." },
+                { titel: "Marketing en zichtbaarheid", tekst: "Je woning moet gezien worden door de juiste doelgroep. Wij plaatsen je woning op Funda, delen deze op social media en zetten onze lokale netwerk in. Hoe meer zichtbaarheid, hoe groter de kans op een snelle verkoop voor een goede prijs." },
+                { titel: "Bezichtigingen en onderhandelingen", tekst: "Wanneer potentiele kopers zich melden, plannen wij bezichtigingen in en begeleiden wij het proces. Bij een bod onderhandelen wij namens jou om de beste prijs en voorwaarden te realiseren. Onze ervaring leert dat een goede onderhandelingsstrategie duizenden euro's verschil kan maken." },
+                { titel: "Overdracht en afronding", tekst: "Na akkoord op het bod wordt de koopovereenkomst opgesteld en ondertekend. Vervolgens volgt de overdracht bij de notaris. Wij begeleiden je tot en met dat laatste moment, zodat je nergens alleen voor staat." }
+            ]
+        };
+
+        // ============================================================================
         // DIENST BLOG GENERATOR
         // ============================================================================
         function genereerDienstBlog() {
@@ -1070,19 +1130,55 @@
             const titel = genereerTitel(zw, 'dienst');
             const metaDesc = genereerMetaDesc(zw, 'dienst');
             const slug = slugify(zw);
+            const introType = d.doelgroep === 'koper' ? 'koper' : d.doelgroep === 'verkoper' ? 'verkoper' : d.doelgroep === 'zakelijk' ? 'zakelijk' : 'algemeen';
 
             let p = [];
             p.push(`# ${cap(zw)}\n`);
-            p.push(`${d.introContext}\n`);
+            p.push(`${pick(INTRO_VARIATIES[introType] || INTRO_VARIATIES.algemeen)}\n`);
+            p.push(`\nIn dit artikel vertellen wij je alles over ${zw}. Wat het inhoudt, waar je op moet letten en hoe ${BEDRIJF.naam} je hierbij kan ondersteunen.\n`);
+
             p.push(`\n## Wat is ${zw}?\n`);
-            p.push(`${d.introContext} Bij ${BEDRIJF.naam} in Purmerend begeleiden wij je hierbij van A tot Z.\n`);
-            p.push(`\n## Waarom kiezen voor ${BEDRIJF.naam}?\n`);
+            p.push(`${d.introContext}\n`);
+            p.push(`\nBij ${BEDRIJF.naam} in Purmerend begeleiden wij je hierbij van A tot Z. Dat betekent dat je niet zelf het wiel hoeft uit te vinden. Wij kennen de lokale markt, weten wat er speelt en kunnen je adviseren op basis van jarenlange ervaring in ${BEDRIJF.werkgebied}.\n`);
+
+            p.push(`\n## Waar moet je op letten bij ${zw}?\n`);
+            p.push(`Er zijn een aantal belangrijke zaken waar je rekening mee moet houden:\n`);
             d.kernpunten.forEach(k => p.push(`- **${k}**`));
-            p.push(`\nMet een klantwaardering van ${BEDRIJF.klantwaardering} en jarenlange ervaring in ${BEDRIJF.werkgebied} weet je dat je in goede handen bent.\n`);
-            p.push(`\n## Hoe werkt het?\n`);
-            p.push(`Bij ${BEDRIJF.naam} geloven wij in persoonlijke begeleiding. Geen standaard aanpak, maar maatwerk dat past bij jouw situatie. Of je nu ${d.doelgroep === 'koper' ? 'op zoek bent naar je droomhuis' : d.doelgroep === 'verkoper' ? 'je woning wilt verkopen' : 'vastgoedadvies nodig hebt'} — wij staan voor je klaar.\n`);
-            p.push(`\n## Neem contact op\n`);
-            p.push(`Wil je meer weten over ${zw}? Neem vrijblijvend contact op met ${BEDRIJF.naam}. Je vindt ons aan de ${BEDRIJF.adres}.\n`);
+            p.push(`\nDaarnaast is het goed om te weten dat elke situatie anders is. Wat voor de ene persoon de beste aanpak is, hoeft dat voor een ander niet te zijn. Daarom is persoonlijk advies zo waardevol.\n`);
+
+            // Voeg processtappen toe indien beschikbaar
+            const procesType = (d.doelgroep === 'koper') ? 'koop' : (d.doelgroep === 'verkoper') ? 'verkoop' : null;
+            if (procesType && PROCES_STAPPEN[procesType]) {
+                p.push(`\n## Hoe werkt het proces?\n`);
+                p.push(`Het ${procesType === 'koop' ? 'koop' : 'verkoop'}proces bestaat uit meerdere stappen. Hieronder lopen wij de belangrijkste door:\n`);
+                PROCES_STAPPEN[procesType].forEach((stap, i) => {
+                    p.push(`\n### ${i + 1}. ${stap.titel}\n`);
+                    p.push(`${stap.tekst}\n`);
+                });
+            } else {
+                p.push(`\n## Hoe pakt ${BEDRIJF.naam} dit aan?\n`);
+                p.push(`Bij ${BEDRIJF.naam} geloven wij in persoonlijke begeleiding. Geen standaard aanpak, maar maatwerk dat past bij jouw situatie. Wij beginnen altijd met een vrijblijvend kennismakingsgesprek waarin we jouw wensen en mogelijkheden bespreken.\n`);
+                p.push(`\nVervolgens stellen wij een plan van aanpak op dat precies aansluit bij wat jij nodig hebt. Of het nu gaat om een snelle schakeling of een wat langer traject — wij passen ons aan.\n`);
+                p.push(`\nOnze aanpak is gebaseerd op transparantie en duidelijke communicatie. Je weet altijd waar je aan toe bent en wat de volgende stap is. Geen verrassingen, maar een helder proces van begin tot eind.\n`);
+            }
+
+            p.push(`\n## Waarom ${BEDRIJF.naam}?\n`);
+            p.push(`${pick(SOPAR_USP_ALINEAS)}\n`);
+
+            p.push(`\n## De woningmarkt in Purmerend en regio Waterland\n`);
+            p.push(`${pick(REGIO_ALINEAS)}\n`);
+            p.push(`\nAls lokale makelaar met wortels in Purmerend kennen wij de markt door en door. Wij weten welke wijken in opkomst zijn, waar nieuwbouw gepland is en hoe de prijsontwikkeling eruitziet. Die kennis delen wij graag met jou.\n`);
+
+            p.push(`\n## Veelgestelde vragen over ${zw}\n`);
+            p.push(`\n**Wat kost ${zw}?**\n`);
+            p.push(`De kosten zijn afhankelijk van je specifieke situatie. Bij ${BEDRIJF.naam} bespreken wij vooraf altijd transparant wat de kosten zijn, zodat je niet voor verrassingen komt te staan.\n`);
+            p.push(`\n**Hoe lang duurt het proces?**\n`);
+            p.push(`Dit verschilt per situatie. Over het algemeen kun je rekenen op enkele weken tot een paar maanden. Wij houden je gedurende het hele traject op de hoogte van de voortgang.\n`);
+            p.push(`\n**Kan ik vrijblijvend informatie opvragen?**\n`);
+            p.push(`Uiteraard. Neem gerust contact met ons op voor een vrijblijvend gesprek. Wij beantwoorden graag al je vragen.\n`);
+
+            p.push(`\n## Neem contact op met ${BEDRIJF.naam}\n`);
+            p.push(`${pick(CTA_ALINEAS)}\n`);
             p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Gratis waardebepaling](${BEDRIJF.website}/waardebepaling)\n`);
 
             const content = p.join('\n');
@@ -1107,15 +1203,44 @@
             let p = [];
             p.push(`# ${cap(zw)}\n`);
             p.push(`${dg.introContext}\n`);
-            p.push(`\n## Waar loop je tegenaan?\n`);
-            dg.pijnpunten.forEach(pp => p.push(`- ${pp}`));
-            p.push(`\n\n## Praktische tips\n`);
-            dg.tips.forEach((t, i) => p.push(`${i + 1}. **${t}**`));
-            p.push(`\n\n## Hoe ${BEDRIJF.naam} je helpt\n`);
-            p.push(`Bij ${BEDRIJF.naam} begrijpen wij wat ${dg.naam} nodig hebben. Met persoonlijke aandacht en no-nonsens advies begeleiden wij je door het hele proces. Van de eerste orientatie tot de sleuteloverdracht.\n`);
+            p.push(`\nIn dit artikel delen wij onze ervaring en geven we je praktische tips die je direct kunt toepassen. Want goed geinformeerd zijn is de eerste stap naar een succesvolle ${dg.relevanteDiensten.includes('woningverkoop') ? 'verkoop' : 'aankoop'}.\n`);
+
+            p.push(`\n## De uitdagingen voor ${dg.naam}\n`);
+            p.push(`${cap(dg.naam)} lopen in de praktijk tegen specifieke uitdagingen aan. Herken je een of meerdere van deze punten?\n`);
+            dg.pijnpunten.forEach(pp => p.push(`- **${pp}**`));
+            p.push(`\nDit zijn stuk voor stuk herkenbare zorgen. Het goede nieuws? Met de juiste voorbereiding en begeleiding zijn deze uitdagingen goed te tackelen. Hieronder delen wij onze tips.\n`);
+
+            p.push(`\n## ${dg.tips.length} praktische tips voor ${dg.naam}\n`);
+            dg.tips.forEach((t, i) => {
+                p.push(`\n### ${i + 1}. ${t}\n`);
+                // Voeg uitgebreide toelichting toe per tip
+                const toelichtingen = {
+                    0: `Dit klinkt misschien als een open deur, maar in de praktijk zien wij dat veel ${dg.naam} hier te laat mee beginnen. Hoe eerder je start met orienteren, hoe beter je voorbereid bent wanneer de juiste woning of het juiste moment zich aandient.`,
+                    1: `Een goede financiele voorbereiding voorkomt teleurstellingen. Weet wat je kunt besteden, welke kosten er bij komen en wat je maandlasten worden. Zo kun je met vertrouwen beslissingen nemen.`,
+                    2: `De woningmarkt wacht niet. Tegelijkertijd wil je geen overhaaste beslissingen nemen. Een professional aan je zijde helpt je om snel en toch weloverwogen te handelen.`,
+                    3: `Professionele begeleiding maakt het verschil. Een ervaren makelaar kent de markt, weet waar de valkuilen zitten en kan je adviseren op momenten dat het spannend wordt.`,
+                    4: `Details maken het verschil. Neem de tijd om je goed te verdiepen in alle aspecten. Van de kleine lettertjes in het contract tot de staat van onderhoud van een woning — alles telt.`
+                };
+                p.push(`${toelichtingen[i] || 'Dit is een punt dat het verschil kan maken in jouw situatie. Neem het serieus en besteed er aandacht aan.'}\n`);
+            });
+
+            p.push(`\n## Waar moet je als ${dg.naam.replace(/^(.+)$/, '$1').toLowerCase()} nog meer op letten?\n`);
+            p.push(`Naast bovenstaande tips zijn er nog een paar aandachtspunten die wij graag met je delen:\n`);
+            p.push(`- **Timing**: De woningmarkt kent seizoensinvloeden. In het voorjaar is het aanbod vaak groter, maar de concurrentie ook.`);
+            p.push(`- **Locatie**: Denk goed na over wat je belangrijk vindt. Scholen in de buurt? Openbaar vervoer? Winkels? Maak een prioriteitenlijst.`);
+            p.push(`- **Toekomstbestendigheid**: Kijk niet alleen naar wat je nu nodig hebt, maar ook naar de komende vijf tot tien jaar. Past de woning dan nog steeds bij je levensfase?\n`);
+
+            p.push(`\n## Hoe ${BEDRIJF.naam} ${dg.naam} begeleidt\n`);
+            p.push(`Bij ${BEDRIJF.naam} begrijpen wij wat ${dg.naam} nodig hebben. Wij zien dagelijks ${dg.naam} met dezelfde vragen en zorgen. Dat heeft ons een schat aan ervaring opgeleverd die wij graag met je delen.\n`);
+            p.push(`\nOnze aanpak is persoonlijk en betrokken. Geen lopende band, maar echte aandacht voor jouw situatie. Wij nemen de tijd om je wensen te begrijpen en stellen samen een plan op dat bij je past.\n`);
+            p.push(`\n${pick(SOPAR_USP_ALINEAS)}\n`);
+
+            p.push(`\n## De woningmarkt in onze regio\n`);
+            p.push(`${pick(REGIO_ALINEAS)}\n`);
+
             p.push(`\n## Vrijblijvend kennismaken?\n`);
-            p.push(`Neem contact op met ${BEDRIJF.naam} in Purmerend. Wij maken graag tijd voor een persoonlijk gesprek.\n`);
-            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+            p.push(`${pick(CTA_ALINEAS)}\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Bekijk ons aanbod](${BEDRIJF.website}/aanbod)\n`);
 
             const content = p.join('\n');
             const links = genereerInterneLinks(dg.relevanteDiensten[0]);
@@ -1136,16 +1261,53 @@
 
             let p = [];
             p.push(`# ${cap(verg.onderwerpA)} vs ${cap(verg.onderwerpB)}\n`);
-            p.push(`Wat is het verschil tussen ${verg.onderwerpA} en ${verg.onderwerpB}? Wij zetten het voor je op een rijtje.\n`);
+            p.push(`${pick(INTRO_VARIATIES.algemeen)}\n`);
+            p.push(`\nEen vraag die wij regelmatig krijgen: wat is eigenlijk het verschil tussen ${verg.onderwerpA} en ${verg.onderwerpB}? Het zijn termen die vaak door elkaar worden gebruikt, maar er zitten belangrijke verschillen tussen. In dit artikel zetten wij het helder voor je op een rijtje.\n`);
+
             p.push(`\n## Wat is een ${verg.onderwerpA}?\n`);
-            verg.kenmerkenA.forEach(k => p.push(`- ${k}`));
+            p.push(`Laten we beginnen bij de basis. Een ${verg.onderwerpA} heeft de volgende kenmerken:\n`);
+            verg.kenmerkenA.forEach(k => p.push(`- **${k}**`));
             p.push(`\n${verg.wanneerA}\n`);
+            p.push(`\nIn de praktijk betekent dit dat een ${verg.onderwerpA} vooral geschikt is voor situaties waarin ${verg.kenmerkenA[0].toLowerCase()}. Dit is een belangrijk gegeven om mee te nemen in je afweging.\n`);
+
             p.push(`\n## Wat is een ${verg.onderwerpB}?\n`);
-            verg.kenmerkenB.forEach(k => p.push(`- ${k}`));
+            p.push(`Een ${verg.onderwerpB} werkt anders. De belangrijkste kenmerken:\n`);
+            verg.kenmerkenB.forEach(k => p.push(`- **${k}**`));
             p.push(`\n${verg.wanneerB}\n`);
-            p.push(`\n## Welke keuze past bij jou?\n`);
-            p.push(`De beste keuze hangt af van jouw situatie. Bij ${BEDRIJF.naam} denken wij graag met je mee. Neem vrijblijvend contact op voor persoonlijk advies.\n`);
-            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+            p.push(`\nHet grote verschil zit hem dus in de focus en het doel. Waar een ${verg.onderwerpA} zich richt op ${verg.kenmerkenA[0].toLowerCase()}, gaat het bij een ${verg.onderwerpB} meer om ${verg.kenmerkenB[0].toLowerCase()}.\n`);
+
+            p.push(`\n## De verschillen op een rij\n`);
+            p.push(`\nOm het overzichtelijk te maken, hier de belangrijkste verschillen naast elkaar:\n`);
+            p.push(`\n| Kenmerk | ${cap(verg.onderwerpA)} | ${cap(verg.onderwerpB)} |`);
+            p.push(`|---------|${'-'.repeat(verg.onderwerpA.length + 4)}|${'-'.repeat(verg.onderwerpB.length + 4)}|`);
+            const maxLen = Math.min(verg.kenmerkenA.length, verg.kenmerkenB.length);
+            for (let i = 0; i < maxLen; i++) {
+                p.push(`| ${i === 0 ? 'Focus' : i === 1 ? 'Aanpak' : i === 2 ? 'Resultaat' : i === 3 ? 'Kosten' : 'Overig'} | ${verg.kenmerkenA[i]} | ${verg.kenmerkenB[i]} |`);
+            }
+
+            p.push(`\n\n## Welke keuze past bij jou?\n`);
+            p.push(`De beste keuze hangt af van jouw persoonlijke situatie. Stel jezelf de volgende vragen:\n`);
+            p.push(`- Wat is mijn huidige situatie op de woningmarkt?`);
+            p.push(`- Wat wil ik bereiken?`);
+            p.push(`- Welk budget heb ik beschikbaar?`);
+            p.push(`- Op welke termijn wil ik resultaat?\n`);
+            p.push(`\nHet antwoord op deze vragen bepaalt grotendeels welke optie het beste bij je past. En als je er niet uitkomt? Dan helpen wij je graag met persoonlijk advies.\n`);
+
+            p.push(`\n## Veelgemaakte fouten\n`);
+            p.push(`In onze ervaring zien wij een aantal fouten die regelmatig worden gemaakt:\n`);
+            p.push(`1. **Te snel beslissen** zonder alle opties te overwegen`);
+            p.push(`2. **Niet goed informeren** over de voor- en nadelen van beide opties`);
+            p.push(`3. **Kosten onderschatten** of de verkeerde verwachtingen hebben`);
+            p.push(`4. **Geen professioneel advies inwinnen** terwijl het om grote bedragen gaat\n`);
+            p.push(`\nDoor je goed te laten informeren voorkom je deze valkuilen. En dat hoeft niet ingewikkeld te zijn — een goed gesprek met een ervaren makelaar kan al veel duidelijkheid geven.\n`);
+
+            p.push(`\n## Wat adviseert ${BEDRIJF.naam}?\n`);
+            p.push(`${pick(SOPAR_USP_ALINEAS)}\n`);
+            p.push(`\nWij adviseren altijd op basis van jouw specifieke situatie. Er is geen standaard antwoord op de vraag "${verg.onderwerpA} of ${verg.onderwerpB}?" — het hangt af van wat jij nodig hebt. En dat bespreken wij graag in een vrijblijvend gesprek.\n`);
+
+            p.push(`\n## Neem contact op\n`);
+            p.push(`${pick(CTA_ALINEAS)}\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Gratis waardebepaling](${BEDRIJF.website}/waardebepaling)\n`);
 
             const content = p.join('\n');
             const links = genereerInterneLinks(verg.relevanteDiensten[0]);
@@ -1167,13 +1329,50 @@
 
             let p = [];
             p.push(`# ${topic}\n`);
-            p.push(`${pillar.beschrijving}\n`);
-            p.push(`\n## Wat houdt dit in?\n`);
-            p.push(`${topic} is een onderwerp waar veel vragen over bestaan. In dit artikel leggen wij het helder uit.\n`);
+            p.push(`${pick(INTRO_VARIATIES.algemeen)}\n`);
+            p.push(`\n${pillar.beschrijving} In dit uitgebreide artikel nemen wij je mee door alles wat je moet weten over ${topic.toLowerCase()}.\n`);
+
+            p.push(`\n## Wat houdt ${topic.toLowerCase()} precies in?\n`);
+            p.push(`${topic} is een onderwerp waar veel vragen over bestaan. Dat is begrijpelijk, want de woningmarkt is complex en er komt veel bij kijken. Of je nu voor het eerst te maken krijgt met dit onderwerp of al ervaring hebt — het is altijd goed om je kennis op te frissen.\n`);
+            p.push(`\nIn de kern gaat het bij ${topic.toLowerCase()} om het begrijpen van de stappen, de betrokken partijen en de mogelijke valkuilen. Door je hier goed in te verdiepen, voorkom je verrassingen en kun je weloverwogen beslissingen nemen.\n`);
+
+            p.push(`\n## Waarom is dit belangrijk?\n`);
+            p.push(`De woningmarkt in Nederland — en zeker in Purmerend en de regio Waterland — is een markt waar veel geld in omgaat. Een huis is voor de meeste mensen de grootste aankoop in hun leven. Dan wil je er zeker van zijn dat je de juiste keuzes maakt.\n`);
+            p.push(`\n${topic} speelt hierin een cruciale rol. Het bepaalt mede hoe soepel het proces verloopt, welke kosten je kunt verwachten en of je uiteindelijk tevreden bent met het resultaat.\n`);
+
             p.push(`\n## Waar moet je op letten?\n`);
-            p.push(`De woningmarkt in Purmerend en regio Waterland heeft eigen kenmerken. ${BEDRIJF.naam} kent de lokale markt als geen ander en deelt graag onze kennis.\n`);
-            p.push(`\n## Advies van ${BEDRIJF.naam}\n`);
-            p.push(`Wil je meer weten over ${topic.toLowerCase()}? Neem vrijblijvend contact op. Wij helpen je graag met eerlijk en persoonlijk advies.\n`);
+            p.push(`Er zijn een aantal belangrijke aandachtspunten die wij graag met je delen:\n`);
+            p.push(`\n**1. Bereid je goed voor**\n`);
+            p.push(`Een goede voorbereiding is het halve werk. Verzamel alle relevante informatie, stel een lijst met vragen op en zorg dat je financiele situatie helder is.\n`);
+            p.push(`\n**2. Schakel de juiste professionals in**\n`);
+            p.push(`Een makelaar, hypotheekadviseur en notaris — elk speelt een eigen rol in het proces. Zorg dat je de juiste professionals aan je zijde hebt die je belangen behartigen.\n`);
+            p.push(`\n**3. Neem de tijd**\n`);
+            p.push(`Hoewel de woningmarkt soms snel gaat, is het belangrijk om geen overhaaste beslissingen te nemen. Neem de tijd om alles te overwegen en laat je niet onder druk zetten.\n`);
+            p.push(`\n**4. Ken de lokale markt**\n`);
+            p.push(`De woningmarkt verschilt per regio. Wat in Amsterdam geldt, hoeft in Purmerend niet op te gaan. Een lokale makelaar kent de specifieke kenmerken van de markt en kan je hierover adviseren.\n`);
+
+            p.push(`\n## De situatie in Purmerend en regio Waterland\n`);
+            p.push(`${pick(REGIO_ALINEAS)}\n`);
+            p.push(`\nSpecifiek voor ${topic.toLowerCase()} betekent dit dat je rekening moet houden met lokale factoren. De prijsontwikkeling, het aanbod en de vraag in onze regio zijn anders dan in de Randstad. Een makelaar met lokale expertise kan je hierbij helpen.\n`);
+
+            p.push(`\n## Veelgestelde vragen\n`);
+            p.push(`\n**Kan ik dit zelf regelen of heb ik een professional nodig?**\n`);
+            p.push(`In principe kun je veel zelf doen, maar de praktijk leert dat professionele begeleiding veel stress en mogelijke fouten voorkomt. Zeker bij grote financiele beslissingen is het verstandig om een expert in te schakelen.\n`);
+            p.push(`\n**Wat zijn de kosten?**\n`);
+            p.push(`De kosten varieren per situatie. Bij ${BEDRIJF.naam} zijn wij altijd transparant over onze tarieven. Neem contact op voor een vrijblijvende offerte of indicatie.\n`);
+            p.push(`\n**Hoe lang duurt het gemiddeld?**\n`);
+            p.push(`Dit hangt af van veel factoren, waaronder de marktomstandigheden en je persoonlijke situatie. Wij kunnen je hier in een persoonlijk gesprek meer over vertellen.\n`);
+
+            p.push(`\n## Hoe kan ${BEDRIJF.naam} je helpen?\n`);
+            p.push(`${pick(SOPAR_USP_ALINEAS)}\n`);
+            p.push(`\nSpecifiek op het gebied van ${topic.toLowerCase()} kunnen wij je begeleiden met:\n`);
+            p.push(`- Persoonlijk advies op maat`);
+            p.push(`- Begeleiding door het hele proces`);
+            p.push(`- Lokale marktkennis en expertise`);
+            p.push(`- Transparante communicatie en eerlijk advies\n`);
+
+            p.push(`\n## Neem vrijblijvend contact op\n`);
+            p.push(`${pick(CTA_ALINEAS)}\n`);
             p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Bekijk ons woningaanbod](${BEDRIJF.website}/aanbod)\n`);
 
             const content = p.join('\n');
@@ -1191,6 +1390,7 @@
             if (!onderwerp) { alert('Vul een onderwerp in.'); return; }
             const doelgroep = document.getElementById('vrijDoelgroep').value;
             const dgt = DOELGROEP_TAAL[doelgroep];
+            const doelgroepLabel = doelgroep === 'koper' ? 'huizenkopers' : doelgroep === 'verkoper' ? 'woningverkopers' : doelgroep === 'starter' ? 'starters op de woningmarkt' : doelgroep === 'doorstromer' ? 'doorstromers' : doelgroep === 'senior' ? 'senioren' : 'woningzoekers en -eigenaren';
 
             const titel = onderwerp;
             const metaDesc = `${onderwerp}. Praktisch advies van ${BEDRIJF.naam} in Purmerend.`;
@@ -1198,20 +1398,48 @@
 
             let p = [];
             p.push(`# ${onderwerp}\n`);
-            p.push(`${onderwerp} is een onderwerp dat veel ${doelgroep === 'koper' ? 'huizenkopers' : doelgroep === 'verkoper' ? 'woningverkopers' : 'mensen'} bezighoudt.\n`);
-            p.push(`\n## Wat moet je weten?\n`);
-            p.push(`Dit onderwerp verdient aandacht vanwege de impact op jouw woonsituatie${dgt.context ? ' ' + dgt.context : ''}.\n`);
-            p.push(`\n## Praktische aanbevelingen\n`);
-            p.push(`1. Informeer je goed over ${onderwerp.toLowerCase()}`);
-            p.push(`2. Schakel professioneel advies in wanneer nodig`);
-            p.push(`3. Neem contact op met ${BEDRIJF.naam} voor persoonlijke begeleiding\n`);
+            p.push(`${pick(INTRO_VARIATIES[doelgroep === 'koper' || doelgroep === 'starter' ? 'koper' : doelgroep === 'verkoper' ? 'verkoper' : 'algemeen'])}\n`);
+            p.push(`\n${cap(onderwerp)} is een onderwerp dat veel ${doelgroepLabel} bezighoudt. Terecht, want het heeft directe invloed op je woonsituatie${dgt.context ? ' ' + dgt.context : ''}. In dit artikel delen wij onze kennis en ervaring, zodat je goed geinformeerd een beslissing kunt nemen.\n`);
+
+            p.push(`\n## Wat moet je weten over ${onderwerp.toLowerCase()}?\n`);
+            p.push(`Laten we beginnen bij de basis. ${cap(onderwerp)} is een onderwerp dat meer omvat dan je op het eerste gezicht zou denken. Er zijn verschillende aspecten die een rol spelen en die je mee moet nemen in je overwegingen.\n`);
+            p.push(`\nTen eerste is het belangrijk om je te realiseren dat de situatie per persoon verschilt. Wat voor jou de beste aanpak is, hangt af van je persoonlijke omstandigheden, je financiele situatie en je wensen voor de toekomst.\n`);
+            p.push(`\nTen tweede verandert de woningmarkt continu. Wat vorig jaar gold, hoeft nu niet meer het geval te zijn. Daarom is het verstandig om je te laten adviseren door iemand die de actuele markt kent.\n`);
+
+            p.push(`\n## De belangrijkste aandachtspunten\n`);
+            p.push(`Op basis van onze ervaring hebben wij de belangrijkste aandachtspunten voor je op een rij gezet:\n`);
+            p.push(`\n**1. Informeer je grondig**\n`);
+            p.push(`Kennis is macht, zeker op de woningmarkt. Hoe beter je geinformeerd bent over ${onderwerp.toLowerCase()}, hoe beter je in staat bent om de juiste beslissingen te nemen. Lees artikelen, praat met professionals en stel vragen.\n`);
+            p.push(`\n**2. Schakel professioneel advies in**\n`);
+            p.push(`De woningmarkt is complex. Een ervaren makelaar of adviseur kan je helpen om de juiste keuzes te maken en valkuilen te vermijden. Dit bespaart je niet alleen stress, maar vaak ook geld.\n`);
+            p.push(`\n**3. Denk aan de lange termijn**\n`);
+            p.push(`Bij beslissingen rondom wonen en vastgoed is het belangrijk om vooruit te kijken. Hoe ziet je situatie er over vijf of tien jaar uit? Past je huidige of toekomstige woning dan nog steeds bij je behoeften?\n`);
+            p.push(`\n**4. Ken de lokale markt**\n`);
+            p.push(`De woningmarkt in Purmerend en de regio Waterland heeft eigen kenmerken. Prijsniveaus, beschikbaarheid en trends kunnen sterk verschillen van andere regio's. Een lokale expert kent deze nuances.\n`);
+            p.push(`\n**5. Wees voorbereid op kosten**\n`);
+            p.push(`Naast de voor de hand liggende kosten zijn er vaak bijkomende uitgaven waar je rekening mee moet houden. Denk aan notariskosten, taxatiekosten, overdrachtsbelasting en eventuele verbouwingskosten.\n`);
+
             if (vrijKeywords.length > 0) {
                 p.push(`\n## Gerelateerde onderwerpen\n`);
-                vrijKeywords.forEach(kw => p.push(`- ${cap(kw)}`));
+                p.push(`Naast ${onderwerp.toLowerCase()} zijn er een aantal gerelateerde onderwerpen die ook de moeite waard zijn om je in te verdiepen:\n`);
+                vrijKeywords.forEach(kw => p.push(`- **${cap(kw)}** — ook dit onderwerp speelt een rol bij jouw woonsituatie`));
+                p.push(`\nBij ${BEDRIJF.naam} kunnen wij je over al deze onderwerpen adviseren.\n`);
             }
+
+            p.push(`\n## De woningmarkt in Purmerend\n`);
+            p.push(`${pick(REGIO_ALINEAS)}\n`);
+
+            p.push(`\n## Hoe ${BEDRIJF.naam} je kan helpen\n`);
+            p.push(`${pick(SOPAR_USP_ALINEAS)}\n`);
+            p.push(`\nSpecifiek op het gebied van ${onderwerp.toLowerCase()} bieden wij:\n`);
+            p.push(`- Persoonlijk advies afgestemd op jouw situatie`);
+            p.push(`- Kennis van de lokale markt in Purmerend en regio Waterland`);
+            p.push(`- Begeleiding van eerste orientatie tot afronding`);
+            p.push(`- Transparante communicatie zonder verborgen kosten\n`);
+
             p.push(`\n## Meer weten?\n`);
-            p.push(`${BEDRIJF.naam} staat voor je klaar. Bezoek ons aan de ${BEDRIJF.adres} of neem online contact op.\n`);
-            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact)\n`);
+            p.push(`${pick(CTA_ALINEAS)}\n`);
+            p.push(`\n[Neem contact op](${BEDRIJF.website}/contact) | [Gratis waardebepaling](${BEDRIJF.website}/waardebepaling)\n`);
 
             const content = p.join('\n');
             const links = genereerInterneLinks();
